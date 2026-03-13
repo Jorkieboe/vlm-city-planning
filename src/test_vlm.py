@@ -9,7 +9,7 @@ async def test_connection():
     dummy_image_b64 = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="
 
     payload = {
-        "model": "qwen2.5-vl", # [MODIFIED] Target model defined in README
+        "model": "Qwen3.5-36b-A3B", # [MODIFIED] Target model defined in README
         "messages": [
             {
                 "role": "user",

@@ -45,7 +45,7 @@ go.bat
 
 ### 4. VLM Configuration
 1. Open **LMstudio**.
-2. Search for and download a `Qwen2.5-VL` or `Qwen3.5-VL` GGUF model.
+2. Search for and download a `Qwen2.5-VL` or `Qwen3.5-36b-A3B` GGUF model.
 3. Start the **Local Server** on `http://localhost:1234`.
 4. Ensure the Vision model is loaded into memory.
 

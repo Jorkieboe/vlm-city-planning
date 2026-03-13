@@ -45,19 +45,19 @@
 
 **Goal:** Build the interactive canvas using Konva.js where users can arrange the city layout.
 
-- [ ] **Canvas Architecture:** Implement the Konva.js Stage.
-  - [ ] Create a responsive `CityCanvas.vue` component.
-  - [ ] Implement asset loading for building archetypes (Houses, Factories, Solar, Nuclear, Parks).
-- [ ] **Visual Language Assets:** Ensure legibility for the VLM.
-  - [ ] Design high-contrast SVG/Canvas sprites with "Orientation Anchors" (e.g., a bright yellow door for houses, blue grid for solar).
-  - [ ] Add a fixed "Sun" icon at the top of the canvas as a reference point.
-- [ ] **Interaction Logic:**
-  - [ ] Implement Drag-and-Drop for all building types.
-  - [ ] Implement Rotation logic (using Konva Transformers or a custom handle).
-  - [ ] Add a "Presence Check": Enable the "Vision Scan" button only when 2 houses, 1 factory, and 1 energy producer are present.
-- [ ] **UI Feedback:**
-  - [ ] Build the "Sustainability Dashboard" (Health/Production bars).
-  - [ ] Implement the "Stale State" visual: Fade the dashboard bars when an object is moved post-scan.
+- [x] **Canvas Architecture:** Implement the Konva.js Stage.
+  - [x] Create a responsive `CityCanvas.vue` component.
+  - [x] Implement asset loading/drawing for building archetypes.
+- [x] **Visual Language Assets:** Ensure legibility for the VLM.
+  - [x] Design high-contrast sprites with "Orientation Anchors" (bright white stripes indicating front view).
+  - [x] Add a fixed "Sun" icon at the top of the canvas as a reference point.
+- [x] **Interaction Logic:**
+  - [x] Implement Drag-and-Drop for all building types.
+  - [x] Implement Rotation logic using Konva Transformers.
+  - [x] Add a "Presence Check": Enable the "Vision Scan" button only when 2 houses, 1 factory, and 1 energy producer are present.
+- [x] **UI Feedback:**
+  - [x] Build the "Sustainability Dashboard" (Health/Production bars).
+  - [x] Implement the "Stale State" visual: Fade the dashboard bars when an object is moved post-scan.
 
 ## Core Logic & Actions
 
