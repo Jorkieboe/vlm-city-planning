@@ -2,18 +2,18 @@
 
 **Goal:** Establish a modern development environment using UV and LMstudio, ensuring the frontend and backend can communicate with the local VLM.
 
-- [ ] **Backend Environment:** Initialize with UV.
-  - [ ] Create project structure and initialize `uv venv` with Python 3.11.
-  - [ ] Install dependencies: `fastapi`, `uvicorn`, `pydantic`, `httpx` (for LMstudio communication), and `python-multipart`.
-- [ ] **Frontend Environment:** Initialize Vue.js 3.
-  - [ ] Scaffold Vue 3 project using Vite.
-  - [ ] Install dependencies: `konva`, `vue-konva`, `axios`, and `sass`.
+- [x] **Backend Environment:** Initialize with UV.
+  - [x] Create project structure and initialize `uv venv` with Python 3.11.
+  - [x] Install dependencies: `fastapi`, `uvicorn`, `pydantic`, `httpx` (for LMstudio communication), and `python-multipart`.
+- [x] **Frontend Environment:** Initialize Vue.js 3.
+  - [x] Scaffold Vue 3 project using Vite.
+  - [x] Install dependencies: `konva`, `vue-konva`, `axios`, and `sass`.
 - [ ] **VLM Configuration:** Set up LMstudio.
-  - [ ] Download and load the `qwen2.5-vl` (or relevant qwen3.5 vision variant) model in LMstudio.
-  - [ ] Enable the Local Server in LMstudio (default port 1234) and verify the `/v1/chat/completions` endpoint.
-- [ ] **Testing Point 1: Connection & Inference**
-  - [ ] Create a `test_vlm.py` script to send a base64 dummy image to LMstudio and log the response.
-  - [ ] Verify FastAPI health-check endpoint `/api/health`.
+  - [x] Download and load the `qwen2.5-vl` (or relevant qwen3.5 vision variant) model in LMstudio.
+  - [x] Enable the Local Server in LMstudio (default port 1234) and verify the `/v1/chat/completions` endpoint.
+- [x] **Testing Point 1: Connection & Inference**
+  - [x] Create a `test_vlm.py` script to send a base64 dummy image to LMstudio and log the response.
+  - [x] Verify FastAPI health-check endpoint `/api/health`.
 
 ## Database & Schema
 
