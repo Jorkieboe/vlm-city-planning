@@ -31,15 +31,15 @@
 
 **Goal:** Create the FastAPI endpoints to process images and interface with the VLM.
 
-- [ ] **Image Processing:**
-  - [ ] Implement an endpoint `/api/scan` that accepts a base64 image and the current building list.
-  - [ ] Create a utility to save/buffer the canvas screenshot for VLM processing.
-- [ ] **Prompt Engineering:**
-  - [ ] Develop the "Contextual Judge" prompt: Define the rules of urban planning, the significance of orientation markers, and the sun's position.
-  - [ ] Include "Memory" in the prompt by injecting the `layout_description` from the previous scan.
-- [ ] **VLM Integration:**
-  - [ ] Implement logic to force LMstudio/Qwen into JSON mode (via system prompt or function calling if supported).
-  - [ ] Implement a parser to extract `system_impact` values and the natural language critique.
+- [x] **Image Processing:**
+  - [x] Implement an endpoint `/api/scan` that accepts a base64 image and the current building list.
+  - [x] Create a utility to save/buffer the canvas screenshot for VLM processing.
+- [x] **Prompt Engineering:**
+  - [x] Develop the "Contextual Judge" prompt: Define the rules of urban planning, the significance of orientation markers, and the sun's position.
+  - [x] Include "Memory" in the prompt by injecting the `layout_description` from the previous scan.
+- [x] **VLM Integration:**
+  - [x] Implement logic to force LMstudio/Qwen into JSON mode (via system prompt or function calling if supported).
+  - [x] Implement a parser to extract `system_impact` values and the natural language critique.
 
 ## Frontend & UI
 
@@ -63,19 +63,19 @@
 
 **Goal:** Close the loop between user placement, visual interpretation, and numerical feedback.
 
-- [ ] **The "Vision Scan" Flow:**
-  - [ ] Frontend: Capture Konva stage using `stage.toDataURL()`.
-  - [ ] Backend: Forward image to LMstudio + previous city context.
-  - [ ] Backend: Reconcile VLM JSON with the current session state.
-- [ ] **State Reconciliation:**
-  - [ ] Implement the "Winning Truth" logic: If the VLM says the solar panel is facing the sun, apply the bonus regardless of the engine's rotation degree.
-  - [ ] Update frontend UI bars with `happiness` and `production` deltas.
-- [ ] **The Learning Moment:**
-  - [ ] Display the VLM "Planning Review" in a dedicated UI panel.
-  - [ ] Highlight specific "Buffer Zone" successes or "Window View" failures in the text.
-- [ ] **Testing Point 2: End-to-End Loop**
-  - [ ] Place a house facing a factory -> Scan -> Verify Happiness drop.
-  - [ ] Place a park in between -> Scan -> Verify Happiness recovery.
+- [x] **The "Vision Scan" Flow:**
+  - [x] Frontend: Capture Konva stage using `stage.toDataURL()`.
+  - [x] Backend: Forward image to LMstudio + previous city context.
+  - [x] Backend: Reconcile VLM JSON with the current session state.
+- [x] **State Reconciliation:**
+  - [x] Implement the "Winning Truth" logic: If the VLM says the solar panel is facing the sun, apply the bonus regardless of the engine's rotation degree.
+  - [x] Update frontend UI bars with `happiness` and `production` deltas.
+- [x] **The Learning Moment:**
+  - [x] Display the VLM "Planning Review" in a dedicated UI panel.
+  - [x] Highlight specific "Buffer Zone" successes or "Window View" failures in the text.
+- [x] **Testing Point 2: End-to-End Loop**
+  - [x] Place a house facing a factory -> Scan -> Verify Happiness drop.
+  - [x] Place a park in between -> Scan -> Verify Happiness recovery.
 
 ## Automation & Polish
 

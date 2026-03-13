@@ -1,6 +1,7 @@
 <template>
   <div class="canvas-container" ref="container">
     <v-stage
+      ref="stageRef"
       :config="stageConfig"
       @mousedown="handleStageMouseDown"
       @touchstart="handleStageMouseDown"
@@ -27,13 +28,8 @@
           @transformend="handleTransformEnd($event, item)"
           @click="selectedId = item.id"
         >
-          <!-- Base Shape (High Contrast for VLM) -->
           <v-rect :config="getBuildingConfig(item)" />
-
-          <!-- Orientation Anchor (The 'Window/Door' view) -->
           <v-rect :config="getAnchorConfig(item)" />
-
-          <!-- Label for User -->
           <v-text :config="{
             text: item.type.toUpperCase(),
             x: -20,
@@ -54,12 +50,13 @@
 </template>
 
 <script setup>
-import { ref, reactive, computed, onMounted, watch } from 'vue'
+import { ref, reactive, onMounted } from 'vue'
 
 const props = defineProps(['buildings'])
 const emit = defineEmits(['update:buildings', 'change'])
 
 const container = ref(null)
+const stageRef = ref(null)
 const transformer = ref(null)
 const selectedId = ref(null)
 
@@ -69,6 +66,19 @@ const stageConfig = reactive({
 })
 
 const types = ['house', 'factory', 'solar', 'nuclear', 'park']
+
+// [MODIFIED] Exposed method for App.vue to capture the canvas image
+const getCapture = () => {
+  if (!stageRef.value) return null
+  // Deselect before capture for a clean image
+  selectedId.value = null
+  updateTransformer()
+
+  const stage = stageRef.value.getStage()
+  return stage.toDataURL({ pixelRatio: 1 })
+}
+
+defineExpose({ getCapture })
 
 const getBuildingConfig = (item) => {
   const colors = {
@@ -90,7 +100,6 @@ const getBuildingConfig = (item) => {
 }
 
 const getAnchorConfig = (item) => {
-  // Orientation anchor: A bright stripe indicating 'Forward'
   return {
     width: 40,
     height: 6,

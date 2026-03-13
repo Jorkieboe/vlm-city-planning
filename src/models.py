@@ -29,3 +29,7 @@ class VLMResponse(BaseModel):
     energy_consumption_delta: int
     pollution_delta: int
     layout_description: str
+
+class ScanRequest(BaseModel):
+    image: str # Base64 encoded image
+    buildings: List[Building]

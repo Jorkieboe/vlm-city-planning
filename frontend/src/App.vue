@@ -10,9 +10,15 @@
     <main>
       <div class="canvas-area">
         <CityCanvas
+          ref="canvasRef"
           v-model:buildings="cityState.buildings"
           @change="persistBuildings"
         />
+
+        <div v-if="isScanning" class="scan-overlay">
+          <div class="pulse"></div>
+          <p>VLM ANALYZING SPATIAL RELATIONSHIPS...</p>
+        </div>
       </div>
 
       <aside class="sidebar">
@@ -22,13 +28,18 @@
           <div class="stat-bar" v-for="(val, key) in filteredStats" :key="key">
             <label>{{ formatLabel(key) }}</label>
             <div class="progress-bg">
-              <div class="progress-fill" :style="{ width: val + '%' }"></div>
+              <div class="progress-fill" :style="{ width: val + '%', background: getBarColor(key, val) }"></div>
             </div>
           </div>
 
           <p v-if="cityState.stats.is_stale" class="stale-note">
             Layout changed. Scan required to update data.
           </p>
+        </div>
+
+        <div class="critique-panel" v-if="latestCritique">
+          <h3>Planning Review</h3>
+          <p>{{ latestCritique }}</p>
         </div>
 
         <div class="presence-check">
@@ -59,11 +70,17 @@ import CityCanvas from './components/CityCanvas.vue'
 
 const vlmStatus = ref('Checking...')
 const isScanning = ref(false)
+const latestCritique = ref('')
+const canvasRef = ref(null)
+
 const cityState = reactive({
   buildings: [],
   stats: {
     happiness: 50,
     production: 0,
+    energy_generation: 0,
+    energy_consumption: 0,
+    pollution: 0,
     is_stale: true
   }
 })
@@ -87,7 +104,14 @@ const filteredStats = computed(() => {
   return rest
 })
 
-const formatLabel = (str) => str.charAt(0).toUpperCase() + str.slice(1).replace('_', ' ')
+const formatLabel = (str) => str.charAt(0).toUpperCase() + str.slice(1).replace(/_/g, ' ')
+
+const getBarColor = (key, val) => {
+  if (key === 'pollution' || key === 'energy_consumption') {
+    return val > 70 ? '#e74c3c' : '#f1c40f'
+  }
+  return val > 70 ? '#2ecc71' : '#3498db'
+}
 
 const checkHealth = async () => {
   try {
@@ -118,13 +142,24 @@ const persistBuildings = async () => {
 }
 
 const startScan = async () => {
+  if (!canvasRef.value) return
+
   isScanning.value = true
-  // In future: Capture canvas dataURL here
+  const dataUrl = canvasRef.value.getCapture()
+  // Strip the prefix for the backend
+  const base64 = dataUrl.split(',')[1]
+
   try {
-    await axios.post('/api/scan')
-    // Placeholder logic for now
-    setTimeout(() => { isScanning.value = false }, 2000)
+    const res = await axios.post('/api/scan', {
+      image: base64,
+      buildings: cityState.buildings
+    })
+    cityState.stats = res.data.stats
+    latestCritique.value = res.data.critique
   } catch (e) {
+    console.error("Scan failed", e)
+    latestCritique.value = "Error connecting to VLM backend."
+  } finally {
     isScanning.value = false
   }
 }
@@ -170,21 +205,49 @@ main {
   position: relative;
 }
 
+.scan-overlay {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.7);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+
+  .pulse {
+    width: 100px;
+    height: 100px;
+    border: 4px solid #2ecc71;
+    border-radius: 50%;
+    animation: pulse 1.5s infinite;
+  }
+
+  p { margin-top: 20px; font-weight: bold; color: #2ecc71; letter-spacing: 1px; }
+}
+
+@keyframes pulse {
+  0% { transform: scale(0.8); opacity: 0.5; }
+  50% { transform: scale(1.1); opacity: 1; }
+  100% { transform: scale(0.8); opacity: 0.5; }
+}
+
 .sidebar {
   width: 320px;
   background: #2c2c2c;
   padding: 1.5rem;
   display: flex;
   flex-direction: column;
-  gap: 2rem;
+  gap: 1.5rem;
   border-left: 1px solid #444;
+  overflow-y: auto;
 }
 
 .dashboard {
   transition: opacity 0.3s ease;
   &.stale { opacity: 0.6; }
 
-  h2 { font-size: 1.2rem; margin-bottom: 1.5rem; color: #3498db; }
+  h2 { font-size: 1.1rem; margin-bottom: 1rem; color: #3498db; }
 
   .stale-note {
     font-size: 0.8rem;
@@ -195,8 +258,8 @@ main {
 }
 
 .stat-bar {
-  margin-bottom: 1rem;
-  label { display: block; font-size: 0.9rem; margin-bottom: 5px; color: #ccc; }
+  margin-bottom: 0.8rem;
+  label { display: block; font-size: 0.8rem; margin-bottom: 3px; color: #ccc; }
   .progress-bg {
     height: 8px;
     background: #444;
@@ -205,23 +268,32 @@ main {
   }
   .progress-fill {
     height: 100%;
-    background: #2ecc71;
-    transition: width 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transition: width 0.5s ease-in-out;
   }
+}
+
+.critique-panel {
+  background: #1a3a3a;
+  border-left: 4px solid #2ecc71;
+  padding: 1rem;
+  border-radius: 4px;
+  h3 { font-size: 0.9rem; margin-top: 0; color: #2ecc71; }
+  p { font-size: 0.85rem; line-height: 1.4; margin: 0; color: #ddd; }
 }
 
 .presence-check {
   background: #1e1e1e;
   padding: 1rem;
   border-radius: 8px;
-  h3 { font-size: 1rem; margin-top: 0; margin-bottom: 0.5rem; }
+  h3 { font-size: 0.9rem; margin-top: 0; margin-bottom: 0.5rem; }
   ul {
     list-style: none;
     padding: 0;
     margin: 0;
-    font-size: 0.9rem;
+    font-size: 0.85rem;
     li {
       color: #666;
+      margin-bottom: 4px;
       &.met { color: #2ecc71; }
       &:before { content: '• '; }
     }
@@ -229,7 +301,7 @@ main {
 }
 
 .scan-btn {
-  padding: 1.2rem;
+  padding: 1rem;
   background: #27ae60;
   border: none;
   color: white;
