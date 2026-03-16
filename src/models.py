@@ -23,11 +23,11 @@ class CityState(BaseModel):
 
 class VLMResponse(BaseModel):
     critique: str
-    happiness_delta: int
-    production_delta: int
-    energy_generation_delta: int
-    energy_consumption_delta: int
-    pollution_delta: int
+    happiness: int
+    production: int
+    energy_generation: int
+    energy_consumption: int
+    pollution: int
     layout_description: str
 
 class ScanRequest(BaseModel):

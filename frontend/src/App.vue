@@ -2,8 +2,11 @@
   <div class="app-container">
     <header>
       <h1>VLM City Planning Educator</h1>
-      <div class="status-bar">
-        VLM Status: <span :class="vlmStatus">{{ vlmStatus }}</span>
+      <div class="header-actions">
+        <button class="reset-btn" @click="resetCity">Reset City & History</button>
+        <div class="status-bar">
+          VLM Status: <span :class="vlmStatus">{{ vlmStatus }}</span>
+        </div>
       </div>
     </header>
 
@@ -141,12 +144,23 @@ const persistBuildings = async () => {
   }
 }
 
+const resetCity = async () => {
+  if (!confirm("Are you sure you want to clear the city and all VLM memory?")) return
+  try {
+    const res = await axios.post('/api/reset')
+    cityState.buildings = res.data.buildings
+    cityState.stats = res.data.stats
+    latestCritique.value = ""
+  } catch (e) {
+    console.error("Reset failed", e)
+  }
+}
+
 const startScan = async () => {
   if (!canvasRef.value) return
 
   isScanning.value = true
   const dataUrl = canvasRef.value.getCapture()
-  // Strip the prefix for the backend
   const base64 = dataUrl.split(',')[1]
 
   try {
@@ -191,6 +205,24 @@ header {
   align-items: center;
   background: #2c3e50;
   border-bottom: 2px solid #34495e;
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+}
+
+.reset-btn {
+  background: #c0392b;
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: bold;
+  &:hover { background: #e74c3c; }
 }
 
 main {

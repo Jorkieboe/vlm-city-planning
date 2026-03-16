@@ -8,7 +8,7 @@
 - [x] **Frontend Environment:** Initialize Vue.js 3.
   - [x] Scaffold Vue 3 project using Vite.
   - [x] Install dependencies: `konva`, `vue-konva`, `axios`, and `sass`.
-- [ ] **VLM Configuration:** Set up LMstudio.
+- [x] **VLM Configuration:** Set up LMstudio.
   - [x] Download and load the `qwen2.5-vl` (or relevant qwen3.5 vision variant) model in LMstudio.
   - [x] Enable the Local Server in LMstudio (default port 1234) and verify the `/v1/chat/completions` endpoint.
 - [x] **Testing Point 1: Connection & Inference**
@@ -19,13 +19,13 @@
 
 **Goal:** Define the structured data models for city states and VLM communication to ensure "Qualitative Authority."
 
-- [ ] **State Models:** Define Pydantic schemas for the City State.
-  - [ ] Create `CityStats` model: `happiness: int`, `production: int`, `energy generation: int`, `energy consumption`, `pollution: int`, `is_stale: bool`.
-  - [ ] Create `Building` model: `id`, `type`, `x`, `y`, `rotation`.
-- [ ] **VLM Bridge Schema:** Define the structured JSON output expected from the VLM.
-  - [ ] Create `VLMResponse` schema: `critique: str`, `happiness_delta: int`, `production_delta: int`, `energy generation_delta: int`, `energy consumption`, `pollution: int`,  `layout_description: str`.
-- [ ] **Persistence:** Implement a simple JSON-based file store
-  - [ ] Design a `History` log to store the `layout_description` from previous scans to provide context for the next prompt.
+- [x] **State Models:** Define Pydantic schemas for the City State.
+  - [x] Create `CityStats` model: `happiness: int`, `production: int`, `energy generation: int`, `energy consumption`, `pollution: int`, `is_stale: bool`.
+  - [x] Create `Building` model: `id`, `type`, `x`, `y`, `rotation`.
+- [x] **VLM Bridge Schema:** Define the structured JSON output expected from the VLM.
+  - [x] Create `VLMResponse` schema: `critique: str`, `happiness_delta: int`, `production_delta: int`, `energy generation_delta: int`, `energy consumption`, `pollution: int`,  `layout_description: str`.
+- [x] **Persistence:** Implement a simple JSON-based file store
+  - [x] Design a `History` log to store the `layout_description` from previous scans to provide context for the next prompt.
 
 ## API & Backend
 
@@ -83,13 +83,13 @@
 
 - [ ] **UX Polishing:**
   - [ ] Add a "Scanning..." overlay with a visual pulse effect over the canvas.
-  - [ ] Implement SCSS transitions for the dashboard bars.
+  - [x] Implement SCSS transitions for the dashboard bars.
   - [ ] Create "Vibe" alerts: Small popups when the VLM detects a specific aesthetic (e.g., "Cozy Neighborhood Found").
-- [ ] **VLM Error Handling:**
-  - [ ] Implement a fallback parser if the VLM returns malformed JSON.
-  - [ ] Create a "Re-scan" prompt if the VLM fails to see the required objects.
-- [ ] **Asset Refinement:** 
-  - [ ] Adjust silhouette contrast based on initial Qwen3.5 performance tests to ensure 100% recognition of orientation markers.
+- [x] **VLM Error Handling:**
+  - [x] Implement a fallback parser if the VLM returns malformed JSON.
+  - [x] Create a "Re-scan" prompt if the VLM fails to see the required objects.
+- [ ] **Asset Refinement:**
+  - [x] Adjust silhouette contrast based on initial Qwen3.5 performance tests to ensure 100% recognition of orientation markers.
 
 ## Deployment
 

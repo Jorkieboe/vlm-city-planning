@@ -5,39 +5,46 @@ from src.models import VLMResponse, CityState
 
 LM_STUDIO_URL = "http://localhost:1234/v1/chat/completions"
 
-SYSTEM_PROMPT = """You are an Urban Planning AI Mentor. You analyze digital city layouts.
-The image provided is a top-down view of a city grid.
-REFERENCE POINTS:
-- SUN: Located at the top center. Solar panels must rotate so their white 'Orientation Anchor' faces this point.
-- BUILDINGS: Each has a colored base and a white 'Orientation Anchor' stripe indicating the 'Front/Window' view.
-- TYPES: House (Blue), Factory (Grey), Solar (Yellow), Nuclear (Purple), Park (Green).
+SYSTEM_PROMPT = """You are an Urban Planning AI Mentor. You analyze digital city layouts for sustainability.
 
-RULES:
-1. Window View: Houses facing Parks get +Happiness. Houses facing Factories or Nuclear get -Happiness.
-2. Buffer Zones: Parks between Industry and Residential mitigate pollution.
-3. Solar Efficiency: Solar panels facing the Sun (upwards) generate more energy.
-4. Scale: Use deltas between -30 and +30.
+ORIENTATION LOGIC (HOW TO SEE DIRECTION):
+1. THE SUN: Located at the top-center.
+2. SHADOWS: Every building casts a sharp black shadow that ALWAYS points AWAY from the Sun.
+3. THE TRIANGLE: Each building has a white triangle (Orientation Anchor).
+   - SUCCESSFUL ORIENTATION: If the white triangle points UP (towards the Sun) and the shadow points DOWN, the building is facing the sun.
+   - FAILED ORIENTATION: If the white triangle and the shadow point in the same direction, the building is facing away from the sun.
+
+SPATIAL & ZONING LOGIC (HOW TO SEE LAYOUTS):
+1. BUFFER ZONES: Look carefully at the sequence of buildings. If a Park is positioned physically BETWEEN a House and a polluting building (Factory/Nuclear), it successfully acts as a "Buffer Zone". 
+2. ISOLATION: Check for buildings placed far away from the main infrastructure or grid. 
+3. PROXIMITY: Buildings directly adjacent to each other interact heavily. 
+
+BUILDING STATS & SCALING:
+The final scores are on a 0-100 scale. Base your estimates on these raw modifiers:
+1. House: +10 energy consumption. Happiness drops heavily if directly adjacent to Factory/Nuclear without a Park buffer.
+2. Factory: +15 energy consumption, +20 production, +20 pollution. (NOTE: 1 Factory is REQUIRED for a valid city. Do not overly penalize the baseline pollution of a single factory; instead, judge if the player used Parks to mitigate it).
+3. Solar panel: +5 to +10 energy generation (higher if triangle points to the sun), -5 production.
+4. Nuclear plant: +20 energy generation, -10 production. Causes massive happiness loss (-20) ONLY IF close to houses without a Park buffer.
+5. Park: +5 to +10 happiness based on proximity to houses, -5 pollution.
 
 OUTPUT:
-You MUST respond ONLY with a JSON object. No conversational text before or after.
-JSON Schema:
+1. First, conduct a detailed analysis of the question. Consider different angles, potential solutions, and reason through the problem step-by-step. Enclose this entire thinking process within <think> and </think> tags.
+
+2. Respond ONLY with a JSON object. The keys MUST be in this exact order to ensure logical reasoning:
 {
-  "critique": "Your natural language advice to the player.",
-  "happiness_delta": integer,
-  "production_delta": integer,
-  "energy_generation_delta": integer,
-  "energy_consumption_delta": integer,
-  "pollution_delta": integer,
-  "layout_description": "A brief summary of this layout for your own memory."
+  "spatial_analysis": "Step 1: Write a step-by-step description of the layout. Map out what is above, below, or between other things. Identify if parks are acting as buffers.",
+  "critique": "Step 2: Advice for the player based ONLY on the facts established in the spatial_analysis. Acknowledge successful buffer zones.",
+  "happiness": integer (0-100),
+  "production": integer (0-100),
+  "energy_generation": integer (0-100),
+  "energy_consumption": integer (0-100),
+  "pollution": integer (0-100)
 }"""
-
-
-  
 
 scheme = {
     "type": "json_schema",
     "json_schema": {
-        "name": "anaylse",
+        "name": "analyse",
         "schema": {
             "type": "object",
             "properties": {
@@ -45,49 +52,50 @@ scheme = {
                     "type": "string",
                     "description": "Explanation or critique from the vision-language model."
                 },
-                "happiness_delta": {
+                "happiness": {
                     "type": "integer",
-                    "description": "Change in happiness score."
+                    "description": "Absolute happiness score (0-100)."
                 },
-                "production_delta": {
+                "production": {
                     "type": "integer",
-                    "description": "Change in production level."
+                    "description": "Absolute production level (0-100)."
                 },
-                "energy_generation_delta": {
+                "energy_generation": {
                     "type": "integer",
-                    "description": "Change in generated energy."
+                    "description": "Absolute generated energy (0-100)."
                 },
-                "energy_consumption_delta": {
+                "energy_consumption": {
                     "type": "integer",
-                    "description": "Change in energy consumption."
+                    "description": "Absolute energy consumption (0-100)."
                 },
-                "pollution_delta": {
+                "pollution": {
                     "type": "integer",
-                    "description": "Change in pollution level."
+                    "description": "Absolute pollution level (0-100)."
                 },
                 "layout_description": {
                     "type": "string",
                     "description": "Description of the detected layout or environment."
                 }
             },
+            "required": ["critique", "happiness", "production", "energy_generation", "energy_consumption", "pollution", "layout_description"]
         }
     }
 }
 
 async def call_vlm(image_b64: str, state: CityState) -> VLMResponse:
-    # Build history context
     history_context = ""
     if state.history:
-        history_context = "Context from previous scan: " + state.history[-1]
+        # [MODIFIED] Clarified that this is the PREVIOUS state to prevent the VLM from hallucinating old objects into the new image
+        history_context = "REFERENCE - PREVIOUS LAYOUT: " + state.history[-1] + "\nINSTRUCTION: Compare the new image to this reference and describe what moved or improved."
 
     payload = {
-        "model": "Qwen3.5-36b-A3B",
+        "model": "internvl3_5-30b-a3b",
         "messages": [
             {"role": "system", "content": SYSTEM_PROMPT},
             {
                 "role": "user",
                 "content": [
-                    {"type": "text", "text": f"Analyze this city layout. {history_context}"},
+                    {"type": "text", "text": f"Analyze this NEW city layout"},
                     {
                         "type": "image_url",
                         "image_url": {"url": f"data:image/png;base64,{image_b64}"}
@@ -96,7 +104,7 @@ async def call_vlm(image_b64: str, state: CityState) -> VLMResponse:
             }
         ],
         "temperature": 0.2,
-        "seed": "122456",
+        "seed": 122456,
         "response_format": scheme
     }
 
@@ -104,23 +112,25 @@ async def call_vlm(image_b64: str, state: CityState) -> VLMResponse:
         try:
             response = await client.post(LM_STUDIO_URL, json=payload)
             response.raise_for_status()
-            content = response.json()['choices'][0]['message']['content']
+            data_json = response.json()
 
-            # [FIX] Robust extraction in case model returns markdown blocks
+            content = data_json['choices'][0]['message']['content']
             json_match = re.search(r"\{.*\}", content, re.DOTALL)
+
             if json_match:
-                data = json.loads(json_match.group())
-                return VLMResponse.model_validate(data)
+                parsed = json.loads(json_match.group())
+                return VLMResponse.model_validate(parsed)
+
             raise ValueError("No valid JSON found in VLM response")
 
         except Exception as e:
-            print(f"VLM Bridge Error: {e}")
+            print("VLM Bridge Error:", e)
             return VLMResponse(
                 critique="The vision sensor is temporarily offline. Check if LMstudio is running.",
-                happiness_delta=0,
-                production_delta=0,
-                energy_generation_delta=0,
-                energy_consumption_delta=0,
-                pollution_delta=0,
+                happiness=state.stats.happiness,
+                production=state.stats.production,
+                energy_generation=state.stats.energy_generation,
+                energy_consumption=state.stats.energy_consumption,
+                pollution=state.stats.pollution,
                 layout_description="Failed scan"
             )

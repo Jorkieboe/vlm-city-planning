@@ -1,145 +1,52 @@
 {
   "stats": {
-    "happiness": 30,
-    "production": 0,
+    "happiness": 50,
+    "production": 55,
     "energy_generation": 60,
-    "energy_consumption": 0,
-    "pollution": 10,
+    "energy_consumption": 40,
+    "pollution": 50,
     "is_stale": false
   },
   "buildings": [
     {
-      "id": "jmztwatpa",
-      "type": "solar",
-      "x": 830.9999951647477,
-      "y": 511.49855978152857,
+      "id": "b-7hxpr",
+      "type": "house",
+      "x": 719.6712498909703,
+      "y": 610.9236295200658,
       "rotation": 0.0
     },
     {
-      "id": "1ow0aw2k6",
+      "id": "b-jw2hm",
+      "type": "house",
+      "x": 652.2912890051563,
+      "y": 615.1688150800873,
+      "rotation": 0.0
+    },
+    {
+      "id": "b-32w09",
       "type": "factory",
-      "x": 532.0000188654104,
-      "y": 737.5009708139326,
+      "x": 632.2317958159659,
+      "y": 436.6554892143681,
       "rotation": 0.0
     },
     {
-      "id": "l0fod2v9m",
-      "type": "house",
-      "x": 802.002009613047,
-      "y": 752.5011311274011,
-      "rotation": 0.01646966852579974
-    },
-    {
-      "id": "of38qiq6p",
+      "id": "b-8206n",
       "type": "park",
-      "x": 735.0000027743248,
-      "y": 743.5010348236423,
+      "x": 656.4952963248788,
+      "y": 525.5620890423415,
       "rotation": 0.0
     },
     {
-      "id": "gjdjuv8dn",
+      "id": "b-gl2kr",
       "type": "nuclear",
-      "x": 1070.9999761408044,
-      "y": 695.5005227459637,
-      "rotation": 0.0
-    },
-    {
-      "id": "wypoz68me",
-      "type": "house",
-      "x": 770.2095586499111,
-      "y": 675.5034468568022,
-      "rotation": 1.7155171979478971
-    },
-    {
-      "id": "zfln99dg0",
-      "type": "solar",
-      "x": 778.9999992866021,
-      "y": 511.49855978152857,
-      "rotation": 0.0
-    },
-    {
-      "id": "zjet49cib",
-      "type": "solar",
-      "x": 730.0000031706572,
-      "y": 508.49852777667365,
-      "rotation": 0.0
-    },
-    {
-      "id": "czglg0n6j",
-      "type": "house",
-      "x": 833.8782840608299,
-      "y": 690.5015275941624,
-      "rotation": -0.9962671951744727
-    },
-    {
-      "id": "9lk63wtn1",
-      "type": "park",
-      "x": 702.0000053901173,
-      "y": 674.5002987119792,
-      "rotation": 0.0
-    },
-    {
-      "id": "h8vwtjwfo",
-      "type": "park",
-      "x": 870.9999919940905,
-      "y": 615.4996692831658,
-      "rotation": 0.0
-    },
-    {
-      "id": "za71z8xl0",
-      "type": "park",
-      "x": 890.9999904087618,
-      "y": 672.5002773754093,
-      "rotation": 0.0
-    },
-    {
-      "id": "zdlf4a3bh",
-      "type": "park",
-      "x": 898.9999897746304,
-      "y": 750.5011095016372,
-      "rotation": 0.0
-    },
-    {
-      "id": "rgy338hg8",
-      "type": "park",
-      "x": 820.9999959574121,
-      "y": 581.4993065614767,
-      "rotation": 0.0
-    },
-    {
-      "id": "df84f0nvu",
-      "type": "park",
-      "x": 764.0000004755987,
-      "y": 586.4993599029016,
-      "rotation": 0.0
-    },
-    {
-      "id": "hknqw9h7n",
-      "type": "park",
-      "x": 713.0000045181865,
-      "y": 620.4997226245907,
-      "rotation": 0.0
-    },
-    {
-      "id": "8g7gvinhj",
-      "type": "park",
-      "x": 846.9999938964849,
-      "y": 820.5018562815853,
-      "rotation": 0.0
-    },
-    {
-      "id": "3mk7oh8ok",
-      "type": "park",
-      "x": 773.9999996829343,
-      "y": 818.5018349450154,
+      "x": 671.8198980395396,
+      "y": 726.2340294577282,
       "rotation": 0.0
     }
   ],
   "history": [
-    "Sparse central cluster with solar panels at top facing sun. Three houses in a vertical line surrounded by four parks. Factory to the far left, Nuclear plant to the far right. Houses face away from parks and towards industrial zones.",
-    "Central residential cluster with three houses facing downward toward industrial zones (Factory left, Nuclear right), surrounded by six parks. Three solar panels at top center facing sun.",
-    "Central residential cluster of three houses facing South towards distant industrial zones (Factory and Nuclear). Six parks surround the houses. Three solar panels at top center facing North.",
-    "Central vertical residential cluster (3 houses) facing North towards a ring of parks and solar array. Industrial zones (Factory, Nuclear) are isolated on the far periphery left and right. Solar panels at top center face South (away from Sun). Parks act as effective buffers between industry and housing.",
-    "Central diamond-shaped residential cluster surrounded by parks and solar panels. Industrial zones (Factory, Nuclear) are isolated on the far left and right periphery."
+    "Failed scan",
+    "Failed scan",
+    "Failed scan"
   ]
 }

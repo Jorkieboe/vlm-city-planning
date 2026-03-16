@@ -1,0 +1,17 @@
+<svg width="200" height="200" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <!-- Grass Area -->
+        <rect x="15" y="15" width="70" height="70" fill="#81C784" rx="5" />
+
+        <!-- Walking Paths -->
+        <path d="M50 15 V40 Q50 60 70 60 T85 80" fill="none" stroke="#F5F5F5" stroke-width="6" />
+        <path d="M50 40 Q30 40 20 70" fill="none" stroke="#F5F5F5" stroke-width="4" />
+
+        <!-- FRONT: Entrance Gate (Top) -->
+        <rect x="35" y="10" width="30" height="8" fill="#5D4037" rx="2" /> <!-- Archway -->
+        <rect x="40" y="18" width="20" height="5" fill="#BDBDBD" /> <!-- Entry Plaza -->
+
+        <!-- Trees (Top-Down view) -->
+        <circle cx="30" cy="35" r="7" fill="#2E7D32" />
+        <circle cx="70" cy="75" r="8" fill="#1B5E20" />
+        <circle cx="25" cy="75" r="5" fill="#388E3C" />
+    </svg>
